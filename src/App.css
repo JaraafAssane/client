@@ -1,0 +1,22 @@
+/* App.css */
+
+/* Une petite réinitialisation pour garantir un comportement cohérent entre les navigateurs */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Assure-toi que la police est définie globalement */
+  line-height: 1.6;
+  background-color: #f8f9fa; /* Correspond à la couleur de fond de notre page projet */
+}
+
+.App {
+  /* Ce conteneur peut être utilisé pour définir une largeur maximale, par exemple */
+  width: 100%;
+  min-height: 100vh;
+}

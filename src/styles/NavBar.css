@@ -1,0 +1,169 @@
+:root {
+  --primary-color: #2C5F2D;
+  --accent-color: #FFD700;
+  --text-color: #343a40;
+  --card-bg-color: #ffffff;
+}
+
+/* --- HEADER --- */
+.header {
+  background-color: var(--card-bg-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 55px; /* Réduit à 55px pour une navbar plus compacte */
+}
+
+/* --- NAVBAR CONTAINER --- */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2%; /* Réduit de 4% à 2% pour moins d'espace sur les côtés */
+  height: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* --- LOGO + TEXTE --- */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--primary-color);
+  flex-shrink: 0; /* Empêche le logo de rétrécir */
+}
+
+.navbar-logo {
+  width: 35px; /* Réduit légèrement pour correspondre à la nouvelle hauteur */
+  height: 35px;
+  object-fit: contain;
+}
+
+.brand-text {
+  font-size: 1.3rem; /* Légèrement réduit */
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* Empêche le texte de passer à la ligne */
+}
+
+/* --- LIENS NAVIGATION --- */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  margin: 0 auto; /* Centre les liens entre le logo et les actions */
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* Empêche les liens de passer à la ligne */
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+.nav-link.active {
+  color: var(--primary-color);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
+}
+
+/* --- ACTIONS (DROITE) --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0; /* Empêche les boutons de rétrécir */
+  margin-left: auto; /* Pousse les actions complètement à droite */
+}
+
+.nav-action-link {
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-action-link:hover {
+  color: var(--primary-color);
+}
+
+.nav-action-button {
+  padding: 7px 15px; /* Légèrement réduit pour s'adapter à la nouvelle hauteur */
+  background-color: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-action-button:hover {
+  background-color: #224a23;
+  transform: translateY(-1px);
+}
+
+/* --- HAMBURGER MENU --- */
+.hamburger-menu {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-color);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .header {
+    height: auto;
+    min-height: 55px; /* Maintient une hauteur minimale en responsive */
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    transition: left 0.4s ease;
+  }
+
+  .nav-links.open {
+    left: 0;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: block;
+  }
+}

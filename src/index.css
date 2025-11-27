@@ -1,0 +1,34 @@
+/* --- Réinitialisation Globale (Reset CSS) --- */
+
+/* Applique un modèle de boîte plus intuitif à tous les éléments */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Supprime les marges et paddings par défaut du navigateur */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Définit une police de base et une couleur de fond pour toute la page */
+body {
+  font-family: 'Poppins', sans-serif; /* Assure-toi que cette police est chargée */
+  line-height: 1.6;
+  background-color: #f8f9fa; /* Couleur de fond cohérente */
+  color: #343a40; /* Couleur de texte par défaut */
+  -webkit-font-smoothing: antialiased; /* Améliore le rendu du texte sur Mac/iOS */
+  -moz-osx-font-smoothing: grayscale; /* Améliore le rendu du texte sur Firefox */
+}
+
+/* Assure que le conteneur racine de React prend tout l'espace disponible */
+#root {
+  width: 100%;
+  min-height: 100vh; /* Prend au minimum 100% de la hauteur de l'écran */
+  isolation: isolate; /* Crée un nouveau contexte de stacking, bonne pratique */
+}

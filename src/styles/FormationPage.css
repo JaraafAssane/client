@@ -1,0 +1,683 @@
+/* --- Variables globales --- */
+:root {
+  --primary-color: #2C5F2D;
+  --secondary-color: #97BC62;
+  --accent-color: #FFD700;
+  --background-color: #ffffff;
+  --light-gray-bg: #f8f9fa;
+  --text-color: #343a40;
+  --text-light: #6c757d;
+  --border-color: #dee2e6;
+  --success-color: #28a745;
+  --info-color: #17a2b8;
+  --font-main: 'Poppins', sans-serif;
+}
+
+.formation-page-container {
+  font-family: var(--font-main);
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+/* --- Section Hero Formations --- */
+.formation-hero-section {
+  position: relative;
+  height: 60vh;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #1e3a20 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+  overflow: hidden;
+}
+
+.formation-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.formation-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.formation-hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.formation-hero-subtitle {
+  font-size: 1.4rem;
+  margin-bottom: 40px;
+  opacity: 0.95;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-stat .stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.hero-stat .stat-label {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* --- Section Filtres --- */
+.filters-section {
+  background-color: white;
+  padding: 0px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 55px;
+  z-index: 100;
+}
+
+.filters-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.filter-select {
+  padding: 12px 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-main);
+  color: var(--text-color);
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.checkbox-group {
+  justify-content: flex-end;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+/* --- Section Liste des Formations --- */
+.formations-list-section {
+  padding: 60px 0;
+  background-color: var(--light-gray-bg);
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.formations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+/* Carte Formation */
+.formation-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.formation-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Thumbnail */
+.formation-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.formation-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.formation-card:hover .formation-thumbnail img {
+  transform: scale(1.1);
+}
+
+.price-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.price-badge.free {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.price-badge.paid {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+.type-badge {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 6px 14px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Contenu de la carte */
+.formation-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.formation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.formation-category {
+  display: inline-block;
+  padding: 5px 12px;
+  background-color: var(--light-gray-bg);
+  color: var(--primary-color);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.formation-language {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.formation-title {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.formation-description {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+.formation-instructor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.instructor-icon {
+  font-size: 1.3rem;
+}
+
+.instructor-name {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.formation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Bouton CTA */
+.formation-cta-button {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.formation-cta-button.free-btn {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.formation-cta-button.free-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.formation-cta-button.paid-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.formation-cta-button.paid-btn:hover {
+  background-color: #1e4620;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 95, 45, 0.3);
+}
+
+/* Message aucun résultat */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.no-results p {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+
+.reset-filters-btn {
+  padding: 12px 30px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-filters-btn:hover {
+  background-color: #1e4620;
+  transform: translateY(-2px);
+}
+
+/* --- Section Avantages --- */
+.benefits-section {
+  padding: 80px 0;
+  background-color: white;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 35px 25px;
+  background-color: var(--light-gray-bg);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.benefit-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.benefit-card p {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* --- Section CTA Final --- */
+.formation-cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  text-align: center;
+  color: white;
+}
+
+.section-title-light {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.cta-text {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 35px;
+  opacity: 0.95;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  padding: 15px 35px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-button.primary {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  border-color: var(--accent-color);
+}
+
+.cta-button.primary:hover {
+  background-color: #e6c300;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button.secondary-outline {
+  background-color: transparent;
+  color: white;
+  border-color: white;
+}
+
+.cta-button.secondary-outline:hover {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+.cta-button.large {
+  font-size: 1.15rem;
+  padding: 18px 45px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+  .formation-hero-title {
+    font-size: 2.8rem;
+  }
+
+  .formations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .hero-stats {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .formation-hero-title {
+    font-size: 2.2rem;
+  }
+
+  .formation-hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero-stat .stat-number {
+    font-size: 2.5rem;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select {
+    min-width: 100%;
+  }
+
+  .formations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-button.large {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 4%;
+  }
+
+  .section-title,
+  .section-title-light {
+    font-size: 2rem;
+  }
+
+  .formation-hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-stats {
+    gap: 30px;
+  }
+
+  .hero-stat .stat-number {
+    font-size: 2rem;
+  }
+
+  .hero-stat .stat-label {
+    font-size: 0.9rem;
+  }
+
+  .filters-section {
+    padding: 20px 0;
+  }
+
+  .formation-card {
+    margin-bottom: 20px;
+  }
+
+  .formation-thumbnail {
+    height: 180px;
+  }
+
+  .formation-content {
+    padding: 20px;
+  }
+
+  .formation-title {
+    font-size: 1.15rem;
+  }
+
+  .formation-meta {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .benefit-icon {
+    font-size: 3rem;
+  }
+
+  .benefit-card {
+    padding: 30px 20px;
+  }
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.formation-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Animation décalée pour chaque carte */
+.formation-card:nth-child(1) { animation-delay: 0.1s; }
+.formation-card:nth-child(2) { animation-delay: 0.2s; }
+.formation-card:nth-child(3) { animation-delay: 0.3s; }
+.formation-card:nth-child(4) { animation-delay: 0.4s; }
+.formation-card:nth-child(5) { animation-delay: 0.5s; }
+.formation-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* État de chargement (optionnel pour démo) */
+.formations-grid.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Scroll smooth pour navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Personnalisation scrollbar (Chrome/Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-gray-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e4620;
+}

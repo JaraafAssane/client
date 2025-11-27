@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation AgriConnect</title>
+    <!-- Chosen Palette: AgriConnect Green Palette -->
+    <!-- Application Structure Plan: Thematic single-page app with smooth-scroll navigation. Sections: Hero (Problem/Solution), How it Works, Ecosystem, Impact (with counters), Market (with chart), Approach, Team, Investment, Contact. Chosen for intuitive exploration over linear slide progression. Enhanced visual hierarchy and interactions for investor audience. -->
+    <!-- Visualization & Content Choices: Market -> Goal: Show Size -> Bar Chart (Chart.js) -> Compare Gap vs Potential -> Clear scale, enhanced container. Impact -> Goal: Show Scale -> Animated Counters (JS) -> Quantify Vision -> Visually prominent. How it Works/Ecosystem/Approach -> Goal: Explain Process -> Diagrams/Icons (HTML/Tailwind/Unicode) -> Simplify Complexity -> Professional icons. NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa; /* Light Gray Background */
+            color: #343a40; /* Dark Gray Text */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom Tailwind styles & Overrides */
+        .primary-color { color: #2C5F2D; }
+        .bg-primary-color { background-color: #2C5F2D; }
+        .border-primary-color { border-color: #2C5F2D; }
+        .secondary-color { color: #97BC62; }
+        .bg-secondary-color { background-color: #97BC62; }
+        .accent-color { color: #FFD700; }
+        .bg-accent-color { background-color: #FFD700; }
+        .text-light-gray { color: #6c757d; }
+        .bg-dark-overlay { background-color: rgba(0, 0, 0, 0.6); } /* Slightly darker overlay */
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Reduced base height */
+            max-height: 350px; /* Reduced max height */
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 320px; }
+        }
+
+        /* Active nav state */
+        .nav-link.active {
+            font-weight: 600; /* Slightly bolder */
+            color: #2C5F2D; /* Primary color */
+            border-bottom: 3px solid #97BC62; /* Secondary color underline */
+            padding-bottom: 4px; /* Adjust padding for underline */
+        }
+        .nav-link:not(.active):hover {
+             color: #1a3a1a; /* Darker green on hover */
+        }
+
+        /* Animation for counters */
+        @keyframes count-up {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .counter span[data-target] {
+            display: inline-block;
+            opacity: 0;
+            animation: count-up 0.6s ease-out forwards;
+        }
+        .counter span:not([data-target]) {
+             display: inline-block;
+             opacity: 0;
+             animation: count-up 0.6s ease-out 0.15s forwards;
+        }
+        /* Section Title Underline */
+        .section-title::after {
+          content: '';
+          display: block;
+          width: 60px;
+          height: 4px;
+          background-color: var(--secondary-color);
+          margin: 15px auto 0;
+          border-radius: 2px;
+        }
+        /* Custom Card Hover Effect */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-2xl primary-color">AgriConnect</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#hero" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Accueil</a>
+                    <a href="#how-it-works" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Fonctionnement</a>
+                    <a href="#ecosystem" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Écosystème</a>
+                    <a href="#impact" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Impact</a>
+                    <a href="#market" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Marché</a>
+                    <a href="#approach" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Notre Approche</a>
+                    <a href="#investment" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Investir</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-green-800 px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Contact</a>
+                </div>
+                <!-- Menu mobile (à implémenter si besoin) -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-gradient-to-br from-green-800 via-green-700 to-green-600 text-white py-24 md:py-40">
+        <div class="absolute inset-0 bg-dark-overlay opacity-60"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-5 leading-tight tracking-tight">Cultiver le capital, Nourrir l'avenir.</h1>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-gray-200">AgriConnect : L'Application Mobile qui Révolutionne le Financement Agricole au Sénégal.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left mb-12">
+                <div class="bg-white bg-opacity-10 p-6 rounded-xl backdrop-blur-md border border-white border-opacity-20">
+                    <h3 class="font-semibold text-xl mb-2 accent-color flex items-center"><span class="text-2xl mr-2">👨‍🌾</span>Le Problème d'Amadou</h3>
+                    <p class="text-gray-200 text-sm">5 hectares fertiles dorment faute de 3M FCFA. Les banques ne prêtent pas.</p>
+                </div>
+                <div class="bg-white bg-opacity-10 p-6 rounded-xl backdrop-blur-md border border-white border-opacity-20">
+                    <h3 class="font-semibold text-xl mb-2 accent-color flex items-center"><span class="text-2xl mr-2">💼</span>Le Dilemme de Fatou</h3>
+                    <p class="text-gray-200 text-sm">Envoie 300k-500k FCFA/mois (consommation). Veut investir avec impact, mais ne sait comment.</p>
+                </div>
+            </div>
+             <a href="#investment" class="bg-accent-color text-green-900 font-bold py-3 px-10 rounded-full text-lg hover:bg-yellow-400 transform hover:scale-105 transition duration-300 shadow-lg">Découvrir les opportunités</a>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 primary-color section-title">Comment Ça Marche ?</h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg hover-card border-t-4 border-secondary-color">
+                    <div class="text-6xl mb-5 secondary-color">①</div>
+                    <h3 class="text-xl font-semibold mb-3 primary-color">L'Agriculteur Crée</h3>
+                    <p class="text-light-gray text-sm">En 3 clics, soumet son projet via l'App (photos, besoin, plan). Validé par nos experts agronomes.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg hover-card border-t-4 border-secondary-color">
+                    <div class="text-6xl mb-5 secondary-color">②</div>
+                    <h3 class="text-xl font-semibold mb-3 primary-color">L'Investisseur Finance</h3>
+                    <p class="text-light-gray text-sm">Découvre, choisit et investit (dès 100k FCFA) via mobile money ou carte, en toute sécurité.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg hover-card border-t-4 border-secondary-color">
+                     <div class="text-6xl mb-5 secondary-color">③</div>
+                    <h3 class="text-xl font-semibold mb-3 primary-color">Suivre & Récolter</h3>
+                    <p class="text-light-gray text-sm">Suit l'avancement (photos, rapports dashboard). L'agriculteur rembourse avec intérêt (ex: 20%) après récolte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="ecosystem" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 primary-color section-title">L'Écosystème AgriConnect</h2>
+             <p class="text-lg text-light-gray mb-12 max-w-3xl mx-auto">Plus qu'une plateforme de financement : nous créons des liens directs entre producteurs et acheteurs professionnels.</p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-0 text-lg font-semibold relative">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center transform transition duration-300 hover:scale-105 z-10 w-60">
+                     <span class="text-5xl">🌾</span>
+                    <p class="mt-2 primary-color text-base font-medium">Agriculteurs Financés</p>
+                </div>
+                 <div class="hidden md:block border-t-4 border-dashed border-secondary-color w-24 mx-2"></div>
+                <div class="bg-primary-color text-white p-8 rounded-xl shadow-xl text-center transform transition duration-300 hover:scale-105 z-20 w-72">
+                    <span class="text-5xl">🔗</span>
+                    <p class="mt-2 text-xl font-bold">AgriConnect</p>
+                    <span class="text-sm block opacity-80">(Financement & Marché B2B)</span>
+                </div>
+                 <div class="hidden md:block border-t-4 border-dashed border-secondary-color w-24 mx-2"></div>
+                 <div class="bg-white p-6 rounded-lg shadow-md text-center transform transition duration-300 hover:scale-105 z-10 w-60">
+                     <span class="text-5xl">🛒</span>
+                    <p class="mt-2 primary-color text-base font-medium">Acheteurs Pro.</p>
+                    <span class="text-sm block text-light-gray">(Hôtels, Restos, Distrib.)</span>
+                </div>
+            </div>
+            <p class="mt-10 text-light-gray text-lg font-medium">Meilleure valorisation, circuit court optimisé, traçabilité renforcée.</p>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 primary-color section-title">Impact Multi-Niveaux</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                 <div class="text-center p-4 hover-card bg-gray-50 rounded-lg">
+                     <div class="text-6xl mb-3 secondary-color">👨‍🌾</div>
+                     <h3 class="font-semibold text-lg primary-color mb-1">Agriculteur</h3>
+                     <p class="text-sm text-light-gray">Accès financement, revenus stables, vente facilitée.</p>
+                 </div>
+                 <div class="text-center p-4 hover-card bg-gray-50 rounded-lg">
+                     <div class="text-6xl mb-3 secondary-color">💼</div>
+                     <h3 class="font-semibold text-lg primary-color mb-1">Investisseur</h3>
+                     <p class="text-sm text-light-gray">Rendement attractif, impact social/éco mesurable.</p>
+                 </div>
+                 <div class="text-center p-4 hover-card bg-gray-50 rounded-lg">
+                     <div class="text-6xl mb-3 secondary-color">🏨</div>
+                     <h3 class="font-semibold text-lg primary-color mb-1">Acheteur Pro.</h3>
+                     <p class="text-sm text-light-gray">Produits locaux, frais, traçabilité, prix juste.</p>
+                 </div>
+                 <div class="text-center p-4 hover-card bg-gray-50 rounded-lg">
+                    <div class="text-6xl mb-3 secondary-color">🇸🇳</div>
+                     <h3 class="font-semibold text-lg primary-color mb-1">Sénégal</h3>
+                     <p class="text-sm text-light-gray">Emplois ruraux, autosuffisance, innovation.</p>
+                 </div>
+            </div>
+             <h3 class="text-2xl font-bold mb-6 primary-color">Notre Vision d'Impact (Objectif 3 ans)</h3>
+             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto counter">
+                <div class="text-center bg-gray-100 p-4 rounded-lg">
+                    <span data-target="1000" class="text-5xl font-bold secondary-color block mb-2">0</span>
+                    <p class="text-light-gray font-medium">Familles Impactées</p>
+                </div>
+                 <div class="text-center bg-gray-100 p-4 rounded-lg">
+                    <span data-target="5000" class="text-5xl font-bold secondary-color block mb-2">0</span>
+                    <p class="text-light-gray font-medium">Emplois Créés</p>
+                </div>
+                <div class="text-center bg-gray-100 p-4 rounded-lg">
+                    <span class="text-5xl font-bold secondary-color block mb-2">🌍</span>
+                    <p class="text-light-gray font-medium">Moins d'Importations</p>
+                </div>
+                <div class="text-center bg-gray-100 p-4 rounded-lg">
+                    <span class="text-5xl font-bold secondary-color block mb-2">🧑‍🌾</span>
+                    <p class="text-light-gray font-medium">Jeunes en Régions</p>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Market Opportunity Section -->
+    <section id="market" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 primary-color section-title">Un Potentiel de Marché Exceptionnel</h2>
+            <div class="chart-container mb-8 shadow-lg">
+                <canvas id="marketChart"></canvas>
+            </div>
+            <p class="text-lg text-light-gray max-w-3xl mx-auto">Le besoin de financement agricole dépasse **180 Mds FCFA** au Sénégal. La diaspora envoie **2000 Mds FCFA** par an, souvent peu productifs. Notre objectif : canaliser **1% (20 Mds FCFA)** vers des projets agricoles rentables et impactants.</p>
+        </div>
+    </section>
+
+    <!-- Our Approach Section -->
+    <section id="approach" class="py-20 bg-white">
+         <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 primary-color section-title">Notre Avantage : L'Approche Phygitale</h2>
+             <p class="text-lg text-light-gray mb-12 max-w-3xl mx-auto">La puissance du digital alliée à la confiance du terrain pour une sécurité et une transparence maximales.</p>
+             <div class="grid md:grid-cols-3 gap-10">
+                <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg hover-card border-b-4 border-primary-color">
+                     <div class="text-5xl mb-5 primary-color">📍</div>
+                    <h3 class="font-semibold text-xl mb-3 primary-color">Agents Terrain</h3>
+                    <p class="text-light-gray text-sm">Visite & validation systématique de chaque parcelle. Accompagnement personnalisé de l'agriculteur.</p>
+                </div>
+                <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg hover-card border-b-4 border-primary-color">
+                     <div class="text-5xl mb-5 primary-color">🔬</div>
+                    <h3 class="font-semibold text-xl mb-3 primary-color">Validation Rigoureuse</h3>
+                    <p class="text-light-gray text-sm">Vérification des titres fonciers. Analyse technique et économique par nos agronomes partenaires.</p>
+                </div>
+                 <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg hover-card border-b-4 border-primary-color">
+                     <div class="text-5xl mb-5 primary-color">🛡️</div>
+                    <h3 class="font-semibold text-xl mb-3 primary-color">Sécurité Maximale</h3>
+                    <p class="text-light-gray text-sm">Intégration systématique de l'assurance récolte (couvre 80%). Sélection de cultures résilientes.</p>
+                 </div>
+             </div>
+             <p class="mt-12 text-xl font-semibold primary-color">Confiance. Transparence. Performance.</p>
+         </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 primary-color section-title">L'Équipe : Catalyseurs du Changement</h2>
+            <p class="text-lg text-light-gray mb-10 max-w-3xl mx-auto">Une équipe jeune, pluridisciplinaire (Informatique, Agronomie, Marketing) et profondément engagée, issue de l'École Supérieure Polytechnique (ESP).</p>
+             <div class="inline-block bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+                <p class="text-2xl font-semibold primary-color italic">"Ce n'est pas qu'un projet, c'est une mission personnelle."</p>
+                <p class="mt-4 font-bold text-lg primary-color">- Assane GUEYE, Fondateur</p>
+            </div>
+            <!-- Idealement, ajouter des photos/profils ici -->
+        </div>
+    </section>
+
+    <!-- Investment Opportunity Section -->
+    <section id="investment" class="py-24 bg-primary-color text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Pourquoi Investir dans AgriConnect ?</h2>
+            <div class="max-w-3xl mx-auto text-left mb-12 space-y-3 text-lg">
+                <p class="flex items-center"><span class="text-2xl mr-3 accent-color">✓</span> Marché vierge & potentiel colossal (180 Mds+).</p>
+                <p class="flex items-center"><span class="text-2xl mr-3 accent-color">✓</span> Modèle hybride unique, sécurisé et transparent.</p>
+                <p class="flex items-center"><span class="text-2xl mr-3 accent-color">✓</span> Équipe passionnée, 100% de l'investissement pour l'impact.</p>
+                <p class="flex items-center"><span class="text-2xl mr-3 accent-color">✓</span> Impact social/économique fort (Win-Win-Win).</p>
+                <p class="flex items-center"><span class="text-2xl mr-3 accent-color">✓</span> Scalabilité panafricaine envisagée.</p>
+            </div>
+
+            <h3 class="text-5xl font-bold mb-3 accent-color">Notre Besoin : 5 000 000 FCFA</h3>
+            <p class="mb-8 text-gray-200 text-lg">(Lancement App V1, 2 Agents Terrain, Frais de Démarrage)</p>
+
+            <h4 class="text-3xl font-semibold mb-6">Comment Contribuer au Succès ?</h4>
+             <div class="flex flex-col md:flex-row justify-center gap-8">
+                <div class="bg-white text-primary-color p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover-card">
+                    <h5 class="font-bold text-2xl mb-2 flex items-center justify-center"><span class="text-3xl mr-2">💰</span>Investir</h5>
+                    <p class="text-base text-light-gray">Tout montant compte (500k, 5M...).</p>
+                </div>
+                 <div class="bg-white text-primary-color p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover-card">
+                     <h5 class="font-bold text-2xl mb-2 flex items-center justify-center"><span class="text-3xl mr-2">🤝</span>Connecter</h5>
+                    <p class="text-base text-light-gray">Mise en relation avec des partenaires clés.</p>
+                 </div>
+                 <div class="bg-white text-primary-color p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover-card">
+                     <h5 class="font-bold text-2xl mb-2 flex items-center justify-center"><span class="text-3xl mr-2">💡</span>Conseiller</h5>
+                    <p class="text-base text-light-gray">Partage d'expertise stratégique.</p>
+                 </div>
+             </div>
+             <p class="mt-10 text-2xl font-semibold italic">"Rejoignez-nous. Révolutionnons l'agriculture africaine, ensemble."</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+             <h2 class="text-3xl md:text-4xl font-bold mb-6 primary-color section-title">Contactez-Nous</h2>
+             <p class="text-lg text-light-gray mb-8 max-w-2xl mx-auto">Discutons de vive voix de l'avenir d'AgriConnect et de la manière dont vous pouvez y contribuer.</p>
+            <p class="text-xl font-semibold primary-color">Assane GUEYE</p>
+            <p class="text-light-gray text-lg">assanegueye1@esp.sn</p>
+            <p class="text-light-gray text-lg">+221-78-604-46-06</p>
+            <!-- Ajouter liens LinkedIn / Site Web si disponibles -->
+             <a href="mailto:[Votre Email]" class="mt-8 inline-block bg-primary-color text-white font-bold py-3 px-10 rounded-full text-lg hover:bg-green-700 transform hover:scale-105 transition duration-300 shadow-md">Envoyer un Email</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; 2025 AgriConnect. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling and active nav link highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-40% 0px -60% 0px', // Adjusted margin to activate link sooner
+                threshold: 0
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const correspondingLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        if(correspondingLink) correspondingLink.classList.add('active');
+                    } else {
+                        if(correspondingLink) correspondingLink.classList.remove('active');
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+            sections.forEach(section => observer.observe(section));
+
+            // Animated counters
+            const counters = document.querySelectorAll('.counter span[data-target]');
+            let animated = false;
+
+             const animateCounters = (counterElement) => {
+                 const target = +counterElement.getAttribute('data-target');
+                 const displayTarget = target; // Store original target for final display
+                 const speed = 200;
+                 const increment = target / speed;
+
+                 const updateCount = (currentCount = 0) => {
+                     if (currentCount < target) {
+                         counterElement.innerText = Math.ceil(currentCount + increment);
+                         setTimeout(() => updateCount(currentCount + increment), 10); // Smoother animation interval
+                     } else {
+                         // Final formatting with '+'
+                        if (displayTarget >= 1000000000) {
+                             counterElement.innerText = (displayTarget / 1000000000).toFixed(1).replace('.', ',') + ' Mds';
+                        } else if (displayTarget >= 1000000) {
+                             counterElement.innerText = (displayTarget / 1000000).toFixed(1).replace('.', ',') + ' M';
+                        } else if (displayTarget >= 1000) {
+                             counterElement.innerText = Math.floor(displayTarget / 1000) + 'k+';
+                         } else {
+                            counterElement.innerText = displayTarget + '+';
+                         }
+                     }
+                 };
+                 updateCount();
+            };
+
+             const counterObserver = new IntersectionObserver((entries, observer) => {
+                 entries.forEach(entry => {
+                     if(entry.isIntersecting && !animated){
+                         counters.forEach(animateCounters);
+                         animated = true;
+                         // Keep observing in case user scrolls back up? Or unobserve:
+                         // observer.unobserve(entry.target);
+                     }
+                 });
+             }, { threshold: 0.5 });
+
+             const counterSection = document.querySelector('.counter');
+             if(counterSection) {
+                 counterObserver.observe(counterSection);
+             }
+        });
+
+        // Chart.js configuration for Market Opportunity
+        const ctx = document.getElementById('marketChart')?.getContext('2d');
+        if (ctx) {
+            const marketChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Besoin Financement Agricole (Sénégal)', 'Potentiel Diaspora (Objectif 1%)'],
+                    datasets: [{
+                        label: 'Montant (Milliards FCFA)',
+                        data: [180, 20],
+                        backgroundColor: [
+                            'rgba(151, 188, 98, 0.7)', // Secondary color slightly transparent
+                            'rgba(44, 95, 45, 0.9)'   // Primary color more solid
+                        ],
+                        borderColor: [
+                             '#97BC62',
+                            '#2C5F2D'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5, // Rounded bars
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                     plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Potentiel du Marché (en Milliards FCFA)', font: { size: 16, weight: '600' }, color: '#2C5F2D', padding: { top: 10, bottom: 20 }},
+                        tooltip: {
+                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                             titleFont: { size: 14 },
+                             bodyFont: { size: 12 },
+                             padding: 10,
+                             cornerRadius: 4,
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + ' Mds FCFA';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                         x: {
+                             grid: { display: false },
+                             ticks: {
+                                 font: { size: 12 },
+                                 color: '#6c757d',
+                                 // Simple multi-line attempt for x-axis labels
+                                 callback: function(value, index, values) {
+                                     const label = this.getLabelForValue(value);
+                                     const words = label.split(' ');
+                                     return words.length > 3 ? words.slice(0, 3).join(' ') + '\n' + words.slice(3).join(' ') : label;
+                                 }
+                             }
+                         },
+                         y: {
+                             beginAtZero: true,
+                             grid: { color: '#e9ecef' }, // Lighter grid lines
+                             title: { display: true, text: 'Milliards FCFA', font: { weight: '600' }, color: '#6c757d' },
+                             ticks: {
+                                font: { size: 12 },
+                                color: '#6c757d',
+                                 callback: function(value) { return value + ' Mds'; }
+                             }
+                         }
+                    }
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>
+

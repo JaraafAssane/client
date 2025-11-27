@@ -1,0 +1,236 @@
+/* --- Hérite des variables de votre CSS principal (index.css ou App.css) --- */
+
+.project-detail-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.detail-layout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+/* --- Colonne Principale --- */
+.project-main-content {
+  background-color: var(--card-bg-color);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.project-detail-title {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.project-detail-location {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 20px;
+}
+
+.project-main-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+/* --- Système d'onglets --- */
+.tabs-nav {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.tabs-nav button {
+  padding: 15px 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #6c757d;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.tabs-nav button.active {
+  color: var(--primary-color);
+}
+
+.tabs-nav button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-color);
+}
+
+.tabs-content section h2, .gallery-section h2, .documents-section h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.funding-list {
+  list-style: none;
+  padding-left: 0;
+}
+.funding-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.promoter-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.promoter-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --- Galerie & Documents --- */
+.gallery-section, .documents-section {
+  margin-top: 40px;
+}
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.image-gallery img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.document-list .document-link {
+  display: block;
+  padding: 15px;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.document-list .document-link:hover {
+  background-color: #e9ecef;
+}
+
+/* --- Colonne Latérale --- */
+.project-sidebar {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.investment-panel {
+  background-color: var(--card-bg-color);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+}
+
+.funding-status { margin-bottom: 20px; }
+.funding-numbers { display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 8px; }
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+.kpi-item { display: flex; flex-direction: column; }
+.kpi-item strong { font-size: 1.5rem; color: var(--primary-color); }
+.kpi-item span { font-size: 0.8rem; color: #6c757d; }
+
+.investment-panel h2 { font-size: 1.5rem; text-align: center; margin-bottom: 20px; }
+
+.investment-form label { font-weight: 600; margin-bottom: 8px; display: block; }
+.investment-form input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 5px;
+}
+.investment-min { font-size: 0.8rem; color: #6c757d; text-align: center; margin-bottom: 20px; }
+
+.roi-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 20px;
+  background-color: var(--background-color);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.roi-summary hr { grid-column: 1 / -1; border: none; border-top: 1px solid var(--border-color); }
+.roi-summary .roi-total { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+
+.invest-button {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.invest-button:hover { background-color: #e6c300; transform: translateY(-3px); }
+
+.secure-investment-text { text-align: center; font-size: 0.8rem; color: #6c757d; margin-top: 10px; }
+
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+  .detail-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-sidebar {
+    position: static;
+    margin-top: 30px;
+  }
+  .project-main-image {
+    height: 300px;
+  }
+}
